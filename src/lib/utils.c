@@ -122,7 +122,7 @@ static bool loop_prompt(
     Tag tag
 ) {
     bool success = false;
-    for(size_t i=0; i<max_attempts; i++) {
+    for(size_t i=0; i<(size_t)max_attempts; i++) {
         if(i > 0) {
             message = "Invalid input. Try again: ";
             printf("%s", message);
@@ -202,6 +202,34 @@ bool string_to_float(size_t buffer_size, char* buffer, char * message,
     );
 
 }
+
+/*
+  *Prevent mutiple definition
+ */
+bool utils_int(size_t buffer_size, char *buffer, char *message,
+                 int max_attempts, int *output_value)
+{
+    return string_to_int(
+        buffer_size,
+        buffer,
+        message,
+        max_attempts,
+        output_value
+    );
+}
+
+bool utils_float(size_t buffer_size, char *buffer, char *message,
+                 int max_attempts, float *output_value)
+{
+    return string_to_float(
+        buffer_size,
+        buffer,
+        message,
+        max_attempts,
+        output_value
+    );
+}
+
 
 /* Sleep fucntion */
 

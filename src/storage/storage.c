@@ -125,6 +125,8 @@ static int create_disk_file(const char* md_p, const char* db_p){
     return 0;
 }
 
+
+
 int vfs_storage_init(void){
     char metad_path[PATH_BUFFER_SIZE];
     char db_path[PATH_BUFFER_SIZE];
