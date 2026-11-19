@@ -55,8 +55,8 @@ static bool convert_to_int(char* buffer, void* return_value, char* message){
     return true;
 }
 typedef enum {
-    FLOAT,
-    INT,
+    _FLOAT,
+    _INT,
     ENUM_LENGTH
 } ConvertionType;
 
@@ -70,11 +70,11 @@ typedef struct {
 } TypeConvert;
 
 static const TypeConvert type_convert[ENUM_LENGTH] = {
-    [FLOAT] = {
+    [_FLOAT] = {
         .converter = convert_to_float
     },
 
-    [INT] = {
+    [_INT] = {
         .converter = convert_to_int
     }
 };
@@ -132,9 +132,9 @@ static bool loop_prompt(
         }
 
         if (tag == INT_TAG) {
-            success = type_convert[INT].converter(buffer, output_value, message);
+            success = type_convert[_INT].converter(buffer, output_value, message);
         } else {
-           success = type_convert[FLOAT].converter(buffer, output_value, message);
+           success = type_convert[_FLOAT].converter(buffer, output_value, message);
         }
 
         if(success) break;
@@ -203,9 +203,6 @@ bool string_to_float(size_t buffer_size, char* buffer, char * message,
 
 }
 
-/*
-  *Prevent mutiple definition
- */
 bool utils_int(size_t buffer_size, char *buffer, char *message,
                  int max_attempts, int *output_value)
 {
@@ -230,11 +227,10 @@ bool utils_float(size_t buffer_size, char *buffer, char *message,
     );
 }
 
-
 /* Sleep fucntion */
 
 #ifdef _WIN32
-    #include <windows.h>
+__declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 #elif __linux__
     #include <unistd.h>
 #elif __APPLE__
