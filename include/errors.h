@@ -10,6 +10,7 @@ typedef enum {
     FAILED_TO_GET_DISK_PATH,
     UNSUPPORTED_PLATFORM,
     FAILED_TO_CREATE_DISK,
+    FAILED_TO_OPEN_DISK,
     DISK_FOUND,
     /*  Start up info*/
     STARTING,

@@ -78,26 +78,31 @@ static const ErrorInfo erro_info[ENUM_COUNT] = {
   [PERMISSION_DENIED] = {
       .messgae = "[WARNING] SHELL: Permission denied\n",
       .error_type = WARNIGN,
+      .handler = NULL,
   },
 
   [DISK_NOT_FOUND] = {
       .messgae = "[WARNING] DISK: Disk not found\n",
       .error_type = WARNIGN,
+      .handler = NULL,
   },
 
   [CREATING_DISK] = {
       .messgae = "[INFO]: DISK: Creating disk and writing metadata\n",
       .error_type = INFO,
+      .handler = NULL,
   },
 
   [DISK_FOUND] = {
       .messgae = "[INFO] DISK: Disk found and ready to use!\n",
       .error_type = INFO,
+      .handler = NULL,
   },
 
   [FAILED_TO_GET_DISK_PATH] = {
       .messgae = "[ERROR] DIsk: Failed to get disk path\n",
       .error_type =  ERROR,
+      .handler = NULL,
   },
 
   [UNSUPPORTED_PLATFORM] = {
@@ -110,6 +115,12 @@ static const ErrorInfo erro_info[ENUM_COUNT] = {
       .messgae = "[ERROR] DISK: Failed to create and write metadata!\n",
       .error_type =  ERROR,
       .handler = force_quit,
+  },
+
+  [FAILED_TO_OPEN_DISK] = {
+      .messgae = "[ERROR] DISK: Failed to open disk\n",
+      .error_type =  ERROR,
+      .handler = NULL,
   },
 
   [UNIMPLEMENTED] = {
@@ -127,21 +138,25 @@ static const ErrorInfo erro_info[ENUM_COUNT] = {
       .messgae = "[WARNING] SHELL: '%s' is not recognized as an"
                 "internal command\n",
       .error_type = WARNIGN,
+      .handler = NULL,
   },
 
   [SHELL_LOADED] = {
       .messgae = "[INFO] SHELL: Shell loaded!\n",
       .error_type = INFO,
+      .handler = NULL,
   },
 
   [SHELL_STARTING] = {
       .messgae = "[INFO] SHELL: Shell starting..\n",
       .error_type = INFO,
+      .handler = NULL,
   },
 
   [STARTING] = {
       .messgae = "Starting vfs....\n",
       .error_type = INFO,
+      .handler = NULL,
   }
 };
 

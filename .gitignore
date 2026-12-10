@@ -42,6 +42,13 @@ hello.txt
 #db files
 metad.vfs
 disk.vfs
+vfs_file_paths_on_OS
+
+#debug files
+vfs_debug.exe
+vfs_debug
+vfs_sanitize.exe
+vfs_sanitize
 
 #compile_flags
 compile_flags.txt

@@ -35,10 +35,7 @@ bool utils_int(size_t buffer_size, char *buffer, char *message,
 
 bool utils_float(size_t buffer_size, char *buffer, char *message,
                  int max_attempts, float *output_value);
-<<<<<<< HEAD
 
-=======
->>>>>>> windows_edits
 
 void utils_sleep(const unsigned int miliseconds);
 
