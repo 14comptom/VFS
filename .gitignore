@@ -45,8 +45,8 @@ disk.vfs
 vfs_file_paths_on_OS
 
 #debug files
-vfs_debug.exe
-vfs_debug
+vfs_dbg.exe
+vfs_dbg
 vfs_sanitize.exe
 vfs_sanitize
 
