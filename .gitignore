@@ -38,6 +38,8 @@ compile_flags.txt
 hello.c
 hello
 hello.txt
+new.bin
+
 
 #db files
 metad.vfs

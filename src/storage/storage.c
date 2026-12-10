@@ -134,9 +134,9 @@ static int create_disk_file(const char* md_p, const char* db_p){
       previos stored items in the fs. */
     if(fs_file_path_storage == NULL) return FAILED_TO_CREATE_DISK;
 
-    fprintf(fs_file_path_storage, md_p);
+    fprintf(fs_file_path_storage, "%s\n", md_p);
     utils_sleep(500);
-    fprintf(fs_file_path_storage, db_p);
+    fprintf(fs_file_path_storage, "%s\n",db_p);
 
     fclose(disk);
     fclose(metad);
@@ -200,9 +200,10 @@ int vfs_storage_init(void){
                 strip_path_trailing_whitespace(db_path);
             }
         }
+
+        fclose(fs_file_path_storage);
     }
 
-    fclose(fs_file_path_storage);
 
 
 
@@ -225,7 +226,7 @@ void costruct_db_superblock(void) {
 
 /*
     *Static allocator - Arena all.
-    *before any second and baove write fro any file, data per block is
+    *before any second and baove write for any file, data per block is
     *compared here with existing data on disk to determine which blocks
     *need changing.
  */
