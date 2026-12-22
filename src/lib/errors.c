@@ -106,7 +106,7 @@ static const ErrorInfo erro_info[ENUM_COUNT] = {
   },
 
   [UNSUPPORTED_PLATFORM] = {
-      .messgae = "[error] SYSTEM: Unsupporten Operating System\n",
+      .messgae = "[ERROR] SYSTEM: Unsupporten Operating System\n",
       .error_type =  ERROR,
       .handler = force_quit,
   },

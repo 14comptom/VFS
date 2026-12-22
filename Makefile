@@ -86,6 +86,7 @@ ifeq ($(OS),Windows_NT)
 	if exist $(SANITIZE_TARGET) del /Q /F $(SANITIZE_TARGET)
 else
 	rm -f $(TARGET) $(DEBUG_TARGET) $(SANITIZE_TARGET)
+	rm -rf vfs_file_paths_on_OS
 endif
 
 # =====================================================
